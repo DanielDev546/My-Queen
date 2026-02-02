@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+
+  <style>
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      color: #fff;
+      background-image: url('download.jpg');
+      overflow-x: hidden;
+    }
+
+    /* soft floating hearts background */
+    .bg-hearts{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      z-index: 0;
+    }
+    .heart{
+      position: absolute;
+      font-size: 34px;
+      filter: blur(.2px);
+      animation: float 8s infinite ease-in-out;
+    }
+    .heart:nth-child(1){ top: 12%; left: 10%; animation-delay: 0s; }
+    .heart:nth-child(2){ top: 22%; right: 12%; font-size: 28px; animation-delay: 1s; }
+    .heart:nth-child(3){ bottom: 20%; left: 18%; font-size: 44px; animation-delay: 2s; }
+    .heart:nth-child(4){ bottom: 15%; right: 20%; font-size: 36px; animation-delay: 3s; }
+    .heart:nth-child(5){ top: 55%; left: 45%; font-size: 22px; animation-delay: 4s; }
+
+    @keyframes float{
+      0%,100%{ transform: translateY(0px); }
+      50%{ transform: translateY(-18px); }
+    }
+
+    .wrap{
+      position: relative;
+      z-index: 1;
+      width: min(1000px, 92%);
+      margin: 0 auto;
+      padding: 50px 0 70px;
+    }
+
+    .card{
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: fadeUp 1s ease both;
+    }
+
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(16px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    h1{
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+    h1 span{
+      color: red;
+      text-shadow: 0 8px 40px rgba(255,224,138,.35);
+    }
+
+    .sub{
+      margin-top: 14px;
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.9);
+      max-width: 70ch;
+      line-height: 1.6;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 800px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .mini{
+      background: rgba(0,0,0,.20);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.25);
+    }
+
+    .mini h2{
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+      
+    }
+    .ser{
+         font-size: 1.35rem;
+      margin-bottom: 12px;
+       font-family: "Sarcamento", cursive;
+    }
+
+    ul{
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    li{
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.12);
+      line-height: 1.45;
+
+    }
+
+    .quote{
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: red;
+      font-weight: bold;
+    }
+    
+    .quotes{
+      font-size: 1.25rem;
+     
+      line-height: 1.7;
+      color: white;
+      font-weight: bold;
+       font-family: "Dancing Script", cursive;
+
+    }
+
+    .signature{
+      margin-top: 16px;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+.signatures{
+      margin-top: 16px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      font-family: "Great Vibe", cursive;
+    }
+    /* Gallery */
+    .gallery{
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 700px){
+      .gallery{ grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .photo{
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      aspect-ratio: 1 / 1;
+      position: relative;
+    }
+    .photo img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(1.05);
+      transition: transform .35s ease;
+    }
+    .photo:hover img{
+      transform: scale(1.06);
+    }
+    .photo span{
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      font-size: .9rem;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(10px);
+    }
+    .grad{
+    font-size: 2.2rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, red, white, rgb(255, 51, 0) , red);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+     font-family: "Great Vibes", cursive;
+  }
+
+    /* Footer */
+    footer{
+      text-align: center;
+      margin-top: 26px;
+      color: rgba(255,255,255,.65);
+      font-size: .95rem;
+    }
+
+    /* Cute heart divider */
+    .divider{
+      margin-top: 18px;
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      color: rgba(255,255,255,.7);
+    }
+    .divider::before,
+    .divider::after{
+      content:"";
+      flex:1;
+      height: 1px;
+      background: rgba(255,255,255,.25);
+    }
+
+    /* Small badge */
+    .badge{
+      display:inline-block;
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.16);
+      font-weight: 700;
+      color: rgba(255,255,255,.92);
+    }
+  </style>
+  
+</head>
+
+<body>
+
+  <div class="bg-hearts">
+    <div class="heart">💖</div>
+    <div class="heart">💕</div>
+    <div class="heart">💗</div>
+    <div class="heart">💞</div>
+    <div class="heart">💘</div>
+  </div>
+
+  <main class="wrap">
+
+    <section class="card">
+      <h1>To <span>My Queen</span> </h1>
+      <p class="sub">
+        I made this little website just for you… because you deserve something special.
+        You are my peace, my happiness, and my favorite person.
+      </p>
+
+      <div class="badge">Forever & Always </div>
+
+      <div class="divider">💗</div>
+
+      <div class="grid">
+        <div class="mini">
+          <h2>Why I love you 💘</h2>
+          <ul>
+            <li> Your smile can change my whole mood.</li>
+            <li> You make love feel safe and real.</li>
+            <li> You are effortlessly beautiful.</li>
+            <li> I want to be with you forever.</li>
+          </ul>
+        </div>
+
+        <div class="mini">
+          <h2 class="ser">A small promise </h2>
+          <p class="quote">
+            <i>I promise to love you gently, protect your heart, and always choose you.
+            I’ll be your peace in chaos, your best friend, and your biggest fan 
+             Baby I am sorry for all  did last few days I LOVE YOU  </i>
+          </p>
+          <p class="signatures">— Daniel </p>
+        </div>
+      </div>
+
+      <div class="divider">💞</div>
+
+   
+        
+      
+        <div class="mini">
+          <h2 class="grad">Queen ..</h2>
+          <p class="quotes">
+            With Joy in my heart I ask you my rare gem my wife my baby my love would you be my Valentine ?
+                I promise to love you gently, protect your heart, and always choose you.
+                Make me the happiest man alive by saying YESSSS. 
+            
+       <div id="btnArea" style="margin-top:16px; position:relative; height:140px;">
+  
+  <button id="yesBtn"
+    style="margin-top:10px; padding:10px 14px; border:none; border-radius:8px; background-color:red; color:white; font-weight:bold; cursor:pointer;">
+    OMG YESS
+  </button>
+
+  <button id="noBtn"
+    style="margin-top:10px; padding:10px 14px; border:none; border-radius:8px; background-color:white; color:red; font-weight:bold; cursor:pointer; position:absolute; left:140px; top:10px;">
+    No 😔
+  </button>
+
+</div>
+
+<p id="chaseMsg" style="margin-top:12px; font-weight:bold; color:white;"></p>
+
+          </p>
+          <p class="signature">— Daniel </p>
+        </div>
+      </div>
+
+      <footer>
+        Made with love 💖 just for you.
+      </footer>
+    </section>
+
+  </main>
+<script>
+  const area = document.getElementById("btnArea");
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const chaseMsg = document.getElementById("chaseMsg");
+
+  const messages = [
+    "Baby try again 😭❤️",
+    "Nope 😌 you can’t press that",
+    "Awwww you want to say no? 😂",
+    "Choose YES na 😭💘",
+    "Stop chasing me 😭🤣",
+    "You’re not escaping this love 😌❤️",
+    "You must press YES 😭💖"
+  ];
+
+  function randomMsg(){
+    chaseMsg.textContent = messages[Math.floor(Math.random() * messages.length)];
+  }
+
+  // Place button randomly inside area
+  function moveNoButton(){
+    const areaRect = area.getBoundingClientRect();
+    const btnRect = noBtn.getBoundingClientRect();
+
+    // Keep inside the area
+    const maxX = areaRect.width - btnRect.width;
+    const maxY = areaRect.height - btnRect.height;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    randomMsg();
+  }
+
+  // Dodge distance (how close cursor must be before it runs)
+  const DODGE_DISTANCE = 90;
+
+  area.addEventListener("mousemove", (e) => {
+    const btnRect = noBtn.getBoundingClientRect();
+
+    // cursor position
+    const mouseX = e.clientX;
+    const mouseY = e.clientY;
+
+    // center of button
+    const btnX = btnRect.left + btnRect.width / 2;
+    const btnY = btnRect.top + btnRect.height / 2;
+
+    const dx = mouseX - btnX;
+    const dy = mouseY - btnY;
+
+    const distance = Math.sqrt(dx*dx + dy*dy);
+
+    // If cursor is close → RUN 😭
+    if(distance < DODGE_DISTANCE){
+      moveNoButton();
+    }
+  });
+
+  // On mobile touch it dodges too
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    moveNoButton();
+  });
+
+  // If YES clicked
+  yesBtn.addEventListener("click", () => {
+    chaseMsg.textContent = "YAYYYY 😭💖 I knew it!! I love you endlessly ♾️❤️";
+    noBtn.style.left = "140px";
+    noBtn.style.top = "10px";
+  });
+
+  // Initial cute message
+  chaseMsg.textContent = "Try pressing NO 😌";
+</script>
+
+</body>
+</html>
